@@ -22,6 +22,10 @@ def matches(pattern, word):
         if p != "X" and p != w:
             return False
     return True
+@bot.command()
+async def chat(ctx, *, message: str):
+    """Bot lặp lại nội dung người dùng gửi"""
+    await ctx.send(message)
 
 @bot.command()
 async def solve(ctx, pattern: str):
@@ -34,3 +38,4 @@ async def solve(ctx, pattern: str):
         await ctx.send(f"🔎 Kết quả: **{', '.join(matches_list)}**")
 
 bot.run(bot_run)
+
